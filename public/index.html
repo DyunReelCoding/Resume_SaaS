@@ -1,0 +1,30 @@
+<h2>Resume Generator</h2>
+
+<input id="name" placeholder="Name"><br>
+<input id="skills" placeholder="Skills"><br>
+<input id="education" placeholder="Education"><br>
+
+<button onclick="create()">Generate</button>
+
+<p id="link"></p>
+
+<script>
+async function create(){
+const name = document.getElementById("name").value
+const skills = document.getElementById("skills").value
+const education = document.getElementById("education").value
+
+const res = await fetch("/create",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({
+name,
+skills,
+education
+})
+})
+
+const data = await res.json()
+document.getElementById("link").innerHTML = location.origin + data.link
+}
+</script>
